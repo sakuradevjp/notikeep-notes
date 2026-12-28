@@ -116,6 +116,11 @@ def build():
         s["HREFLANG_LINKS"] = hreflang_block()
         s["LANG_SWITCHER"] = lang_switcher(subdir)
         s["CANONICAL_URL"] = url_for(subdir)
+        # Commerce-law notice (ja/legal/): linked from the Japanese page only.
+        s["LEGAL_LINK"] = (
+            '\n    &nbsp;·&nbsp;\n    <a href="legal/">特定商取引法に基づく表記</a>'
+            if hreflang == "ja" else ""
+        )
 
         # Asset base path: relative from the index.html location
         # Root (en): assets/en/X.png
